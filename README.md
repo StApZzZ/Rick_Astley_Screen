@@ -1,13 +1,20 @@
 # Rick Astley Screen
 
-Безобидный розыгрыш для коллег, которые отходят от компьютера и не блокируют его.
-Открываешь страницу на их машине, пишешь сообщение, жмёшь OK. Экран гаснет
-и ждёт. Стоит кому-то шевельнуть мышью или нажать клавишу, на весь экран
-включается Rick Astley — _Never Gonna Give You Up_ — с твоим сообщением.
+Рикролл для тренингов по информационной безопасности. Помогает сотрудникам
+запомнить простое правило — перед уходом от компьютера заблокируйте экран.
+На учебном компьютере ведущий запускает страницу и вводит напоминание.
+Когда участник двигает мышью или нажимает клавишу, начинается ролик с подсказкой
+о блокировке. В Windows это **Win + L**, в macOS — **Control + Command + Q**.
 
-_A harmless prank for colleagues who leave their computer unlocked: type a message,
-press OK, the screen goes black; the first mouse move or key press plays Rick Astley
-with your message. English summary [below](#english)._
+Проводите демонстрацию на своих устройствах или в рамках согласованного учения.
+Затемнение экрана не блокирует сеанс ОС и не защищает данные.
+
+**Для команд ИБ** — [развёртывание во внутренней сети](#развёртывание).
+Страницу и видео можно разместить на одном внутреннем сервере. Во время
+демонстрации сотруднику достаточно открыть локальный адрес в браузере.
+
+_A self-hosted Rickroll for security awareness training. It reminds employees to
+lock their workstations when stepping away. [English guide](#english)._
 
 ![Стартовый экран](docs/setup.png)
 
@@ -44,7 +51,7 @@ with your message. English summary [below](#english)._
 5. Если браузер не дал включить звук без жеста (обычно Safari), видео идёт без звука
    и просит нажать любую клавишу.
 
-Розыгрыш безобидный: страница ничего не хранит и никуда не отправляет. Выход —
+Чтобы закончить демонстрацию, используйте
 обычный Esc или крестик в углу. Keyboard Lock и прочие способы «захватить» компьютер
 не используются.
 
@@ -67,6 +74,18 @@ scripts/fetch-media.sh            # yt-dlp + ffmpeg → media/never-gonna-give-y
 (`RICKROLL_MEDIA_URL`; CDN должен отдавать CORS-заголовок `Access-Control-Allow-Origin`).
 
 ## Развёртывание
+
+### Для команды ИБ
+
+Для закрытого контура заранее подготовьте образ и разрешённый к показу MP4.
+Положите ролик в `media/never-gonna-give-you-up.mp4` и используйте вариант
+с одним контейнером ниже. Оставьте относительный путь `RICKROLL_MEDIA_URL`
+по умолчанию и используйте только локальные изображения для смайлов.
+Ограничьте доступ к сайту средствами внутренней сети или прокси.
+
+Стандартный Docker Compose при первом запуске скачивает видео из интернета.
+Для изолированной сети перенесите готовый образ и файл заранее.
+В примере Kubernetes замените внешний CDN на локальный путь к ролику.
 
 ### Docker
 
@@ -151,6 +170,11 @@ typescript-eslint), Vite 8, Vitest 5, Playwright, ESLint 10, Angie 1.12 (minimal
 Фреймворков и рантайм-зависимостей нет: в браузер уходит меньше 10 КБ (gzip).
 
 ## English
+
+Use this page for authorized workstation lock training. The black screen does
+not lock the OS session. For an intranet exercise, stage the image and a licensed
+MP4 in advance, serve the video and emotes locally and restrict access to the
+intranet. The default Compose setup downloads the video on first start.
 
 A static page (TypeScript, no runtime dependencies) served by Angie as an unprivileged user.
 Type a message (default: «Надо блокировать комп, лови Рикролл :pepe:», "you should have locked the PC, enjoy the Rickroll"; `:name:` is an emote whose image the deployment supplies via `RICKROLL_EMOTES`, falling back to text such as 🐸), press OK:
